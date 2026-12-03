@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AQUATIC Cloud | Sistem Informasi Kepegawaian</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div id="loading" class="loading-screen"><div class="spinner"></div><p>Memuat AQUATIC Cloud...</p></div>
+  <section id="authView" class="auth-layout hidden">
+    <div class="auth-brand"><div class="brand-mark">A</div><div><h1>AQUATIC<span> CLOUD</span></h1><p>Human Resource Information System</p></div></div>
+    <div class="auth-card"><div class="eyebrow">SELAMAT DATANG</div><h2>Masuk ke akun Anda</h2><p class="muted">Gunakan email dan password yang telah didaftarkan oleh administrator.</p>
+      <form id="loginForm"><label>Email</label><input id="email" type="email" placeholder="nama@email.com" required autocomplete="username"><label>Password</label><input id="password" type="password" placeholder="Masukkan password" required autocomplete="current-password"><button class="btn primary full" type="submit">Masuk ke Dashboard</button><p id="loginError" class="error-text"></p></form>
+      <div class="auth-note">Akses akun dikelola melalui Supabase Authentication.</div>
+    </div><div class="auth-footer">© 2026 AQUATIC Aquarium · Sistem Informasi Kepegawaian</div>
+  </section>
+  <div id="appView" class="app-shell hidden">
+    <aside class="sidebar"><div class="side-brand"><div class="brand-mark small">A</div><div><b>AQUATIC</b><small>CLOUD SYSTEM</small></div></div>
+      <div class="side-label">MENU UTAMA</div><nav id="navigation">
+        <button class="nav-item active" data-page="dashboard"><span>▦</span> Dashboard</button>
+        <button class="nav-item admin-only" data-page="employees"><span>♙</span> Data Pegawai</button>
+        <button class="nav-item admin-only" data-page="departments"><span>▤</span> Departemen</button>
+        <button class="nav-item" data-page="attendance"><span>◷</span> Absensi</button>
+        <button class="nav-item admin-only" data-page="reports"><span>▥</span> Laporan</button>
+        <button class="nav-item" data-page="profile"><span>◎</span> Profil Saya</button>
+      </nav><div class="sidebar-bottom"><div class="help-box"><b>Butuh bantuan?</b><p>Hubungi administrator AQUATIC.</p></div><button id="logoutBtn" class="nav-item logout"><span>↪</span> Keluar</button></div>
+    </aside>
+    <main class="main-area"><header class="topbar"><div><div class="eyebrow">AQUATIC AQUARIUM</div><h2 id="pageHeading">Dashboard</h2></div><div class="top-user"><div class="avatar" id="userAvatar">A</div><div><b id="userName">Pengguna</b><small id="userRole">Pegawai</small></div></div></header>
+      <div id="pageContent" class="page-content"></div>
+    </main>
+  </div>
+  <div id="toast" class="toast"></div>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="js/supabase.js"></script><script src="js/app.js"></script>
+</body></html>
